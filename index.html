@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -10,40 +10,51 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <!-- Custom Styles -->
   <link href="styles.css" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
 </head>
-<body class="bg-gray-50 font-sans text-gray-800">
+<body class="bg-gray-900 text-gray-100 font-sans dark">
 
   <!-- Sidebar Navigation -->
   <div class="flex h-screen overflow-hidden">
-    <aside class="w-64 bg-indigo-800 text-white flex flex-col shadow-xl">
-      <div class="p-6 border-b border-indigo-700">
+    <aside class="w-64 bg-gray-800 text-white flex flex-col shadow-xl border-r border-gray-700">
+      <div class="p-6 border-b border-gray-700">
         <h1 class="text-2xl font-bold flex items-center">
           <i class="fas fa-school mr-2"></i> Edu17
         </h1>
       </div>
 
       <nav class="flex-1 px-3 py-4 space-y-2">
-        <button onclick="showSection('dashboard')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-indigo-700 transition flex items-center">
+        <button onclick="showSection('dashboard')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700 transition flex items-center">
           <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
         </button>
-        <button onclick="showSection('classroom')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-indigo-700 transition flex items-center">
+        <button onclick="showSection('classroom')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700 transition flex items-center">
           <i class="fas fa-chalkboard-teacher mr-3"></i> Classroom
         </button>
-        <button onclick="showSection('attendance')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-indigo-700 transition flex items-center">
+        <button onclick="showSection('attendance')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700 transition flex items-center">
           <i class="fas fa-check-circle mr-3"></i> Attendance
         </button>
-        <button onclick="showSection('courses')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-indigo-700 transition flex items-center">
+        <button onclick="showSection('courses')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700 transition flex items-center">
           <i class="fas fa-book-open mr-3"></i> Courses
         </button>
-        <button onclick="showSection('students')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-indigo-700 transition flex items-center">
+        <button onclick="showSection('students')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700 transition flex items-center">
           <i class="fas fa-user-graduate mr-3"></i> Students
         </button>
-        <button onclick="showSection('teachers')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-indigo-700 transition flex items-center">
+        <button onclick="showSection('teachers')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700 transition flex items-center">
           <i class="fas fa-user-tie mr-3"></i> Teachers
+        </button>
+        <button onclick="showSection('reports')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700 transition flex items-center">
+          <i class="fas fa-chart-bar mr-3"></i> Reports
+        </button>
+        <button onclick="showSection('library')" class="w-full text-left px-4 py-3 rounded-lg hover:bg-gray-700 transition flex items-center">
+          <i class="fas fa-book mr-3"></i> Library
         </button>
       </nav>
 
-      <div class="p-4 border-t border-indigo-700">
+      <div class="p-4 border-t border-gray-700">
         <div class="flex items-center">
           <img src="img/redwan17s.jpg" alt="Profile" class="rounded-full mr-3">
           <span class="text-sm">Admin</span>
@@ -54,14 +65,17 @@
     <!-- Main Content Area -->
     <main class="flex-1 flex flex-col overflow-hidden">
       <!-- Header -->
-      <header class="bg-white shadow-md px-6 py-4 flex justify-between items-center">
-        <h2 id="page-title" class="text-xl font-semibold">Dashboard</h2>
+      <header class="bg-gray-800 shadow-md px-6 py-4 flex justify-between items-center border-b border-gray-700">
         <div class="flex items-center space-x-4">
-          <button class="p-2 rounded-full hover:bg-gray-100 transition">
-            <i class="fas fa-bell text-gray-600"></i>
+          <input type="text" placeholder="Search..." class="px-4 py-2 bg-gray-700 text-gray-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <h2 id="page-title" class="text-xl font-semibold">Dashboard</h2>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button class="p-2 rounded-full hover:bg-gray-700 transition">
+            <i class="fas fa-bell text-gray-400"></i>
           </button>
-          <button class="p-2 rounded-full hover:bg-gray-100 transition">
-            <i class="fas fa-cog text-gray-600"></i>
+          <button class="p-2 rounded-full hover:bg-gray-700 transition">
+            <i class="fas fa-cog text-gray-400"></i>
           </button>
         </div>
       </header>
@@ -69,89 +83,112 @@
       <!-- Content Sections -->
       <section id="dashboard" class="flex-1 p-8 hidden overflow-y-auto">
         <h3 class="text-2xl font-bold mb-6">Welcome to Edu17</h3>
-        <p class="text-gray-600 mb-8">Your all-in-one platform for managing classrooms, attendance, courses, and student/teacher information.</p>
+        <p class="text-gray-400 mb-8">Your all-in-one platform for managing classrooms, attendance, courses, and student/teacher information.</p>
 
         <!-- Stats Cards -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-500">
-            <h4 class="text-gray-500 text-sm">Total Students</h4>
-            <p class="text-3xl font-bold">247</p>
+          <div class="bg-gray-800 p-6 rounded-xl shadow-md border-l-4 border-blue-500">
+            <h4 class="text-gray-400 text-sm">Total Students</h4>
+            <p class="text-3xl font-bold text-white">247</p>
           </div>
-          <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-500">
-            <h4 class="text-gray-500 text-sm">Active Classes</h4>
-            <p class="text-3xl font-bold">12</p>
+          <div class="bg-gray-800 p-6 rounded-xl shadow-md border-l-4 border-green-500">
+            <h4 class="text-gray-400 text-sm">Active Classes</h4>
+            <p class="text-3xl font-bold text-white">12</p>
           </div>
-          <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-purple-500">
-            <h4 class="text-gray-500 text-sm">Teachers</h4>
-            <p class="text-3xl font-bold">18</p>
+          <div class="bg-gray-800 p-6 rounded-xl shadow-md border-l-4 border-purple-500">
+            <h4 class="text-gray-400 text-sm">Teachers</h4>
+            <p class="text-3xl font-bold text-white">18</p>
           </div>
-          <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-orange-500">
-            <h4 class="text-gray-500 text-sm">Today's Attendance</h4>
-            <p class="text-3xl font-bold">94%</p>
+          <div class="bg-gray-800 p-6 rounded-xl shadow-md border-l-4 border-orange-500">
+            <h4 class="text-gray-400 text-sm">Today's Attendance</h4>
+            <p class="text-3xl font-bold text-white">94%</p>
           </div>
         </div>
 
         <!-- Quick Actions -->
-        <div class="bg-white p-6 rounded-xl shadow-md">
+        <div class="bg-gray-800 p-6 rounded-xl shadow-md mb-8">
           <h4 class="text-lg font-semibold mb-4">Quick Actions</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <button onclick="showSection('attendance')" class="p-4 border border-dashed border-gray-300 rounded-lg hover:border-indigo-400 hover:bg-indigo-50 transition text-center">
-              <i class="fas fa-check-circle text-indigo-500 text-2xl mb-2"></i>
-              <p class="text-sm">Take Attendance</p>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <button onclick="showSection('attendance')" class="p-4 border border-dashed border-gray-600 rounded-lg hover:border-indigo-500 hover:bg-gray-700 transition text-center">
+              <i class="fas fa-check-circle text-indigo-400 text-2xl mb-2"></i>
+              <p class="text-sm text-gray-300">Take Attendance</p>
             </button>
-            <button onclick="showSection('courses')" class="p-4 border border-dashed border-gray-300 rounded-lg hover:border-indigo-400 hover:bg-indigo-50 transition text-center">
-              <i class="fas fa-book-open text-indigo-500 text-2xl mb-2"></i>
-              <p class="text-sm">View Courses</p>
+            <button onclick="showSection('courses')" class="p-4 border border-dashed border-gray-600 rounded-lg hover:border-indigo-500 hover:bg-gray-700 transition text-center">
+              <i class="fas fa-book-open text-indigo-400 text-2xl mb-2"></i>
+              <p class="text-sm text-gray-300">View Courses</p>
             </button>
-            <button onclick="showSection('students')" class="p-4 border border-dashed border-gray-300 rounded-lg hover:border-indigo-400 hover:bg-indigo-50 transition text-center">
-              <i class="fas fa-user-graduate text-indigo-500 text-2xl mb-2"></i>
-              <p class="text-sm">Manage Students</p>
+            <button onclick="showSection('students')" class="p-4 border border-dashed border-gray-600 rounded-lg hover:border-indigo-500 hover:bg-gray-700 transition text-center">
+              <i class="fas fa-user-graduate text-indigo-400 text-2xl mb-2"></i>
+              <p class="text-sm text-gray-300">Manage Students</p>
+            </button>
+            <button onclick="showSection('reports')" class="p-4 border border-dashed border-gray-600 rounded-lg hover:border-indigo-500 hover:bg-gray-700 transition text-center">
+              <i class="fas fa-chart-bar text-indigo-400 text-2xl mb-2"></i>
+              <p class="text-sm text-gray-300">View Reports</p>
             </button>
           </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-gray-800 p-6 rounded-xl shadow-md">
+          <h4 class="text-lg font-semibold mb-4">Recent Activity</h4>
+          <ul class="space-y-2">
+            <li class="flex items-center text-sm text-gray-300">
+              <i class="fas fa-user-graduate mr-2 text-green-400"></i>
+              New student enrolled: Redwan
+            </li>
+            <li class="flex items-center text-sm text-gray-300">
+              <i class="fas fa-check-circle mr-2 text-blue-400"></i>
+              Attendance marked for Grade 10A
+            </li>
+            <li class="flex items-center text-sm text-gray-300">
+              <i class="fas fa-book-open mr-2 text-purple-400"></i>
+              New course added: Advanced Math
+            </li>
+          </ul>
         </div>
       </section>
 
       <!-- Classroom Section -->
       <section id="classroom" class="flex-1 p-8 hidden overflow-y-auto">
         <h3 class="text-2xl font-bold mb-6">Classrooms</h3>
-        <p class="text-gray-600 mb-8">Manage your classes, assign teachers, and view schedules.</p>
+        <p class="text-gray-400 mb-8">Manage your classes, assign teachers, and view schedules.</p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Classroom Card 1 -->
-          <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="img/math download.jpg" alt="Classroom 1" class="w-full h-48 object-cover">
             <div class="p-6">
               <h4 class="text-xl font-bold">Grade 10A</h4>
-              <p class="text-gray-600 mb-4">Mathematics | 30 Students</p>
+              <p class="text-gray-400 mb-4">Mathematics | 30 Students</p>
               <div class="flex justify-between items-center">
-                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Active</span>
-                <button class="text-indigo-600 hover:text-indigo-800 font-medium">View Details →</button>
+                <span class="bg-green-900/30 text-green-300 text-xs px-2 py-1 rounded-full">Active</span>
+                <button class="text-indigo-400 hover:text-indigo-300 font-medium">View Details →</button>
               </div>
             </div>
           </div>
 
           <!-- Classroom Card 2 -->
-          <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="img/physics download.jpg" alt="Classroom 2" class="w-full h-48 object-cover">
             <div class="p-6">
               <h4 class="text-xl font-bold">Grade 11B</h4>
-              <p class="text-gray-600 mb-4">Physics | 28 Students</p>
+              <p class="text-gray-400 mb-4">Physics | 28 Students</p>
               <div class="flex justify-between items-center">
-                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Active</span>
-                <button class="text-indigo-600 hover:text-indigo-800 font-medium">View Details →</button>
+                <span class="bg-green-900/30 text-green-300 text-xs px-2 py-1 rounded-full">Active</span>
+                <button class="text-indigo-400 hover:text-indigo-300 font-medium">View Details →</button>
               </div>
             </div>
           </div>
 
           <!-- Classroom Card 3 -->
-          <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="img/chemistry images (1).jpg" alt="Classroom 3" class="w-full h-48 object-cover">
             <div class="p-6">
               <h4 class="text-xl font-bold">Grade 9C</h4>
-              <p class="text-gray-600 mb-4">Chemistry | 25 Students</p>
+              <p class="text-gray-400 mb-4">Chemistry | 25 Students</p>
               <div class="flex justify-between items-center">
-                <span class="bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full">Inactive</span>
-                <button class="text-indigo-600 hover:text-indigo-800 font-medium">View Details →</button>
+                <span class="bg-red-900/30 text-red-300 text-xs px-2 py-1 rounded-full">Inactive</span>
+                <button class="text-indigo-400 hover:text-indigo-300 font-medium">View Details →</button>
               </div>
             </div>
           </div>
@@ -165,64 +202,74 @@
       <!-- Attendance Section -->
       <section id="attendance" class="flex-1 p-8 hidden overflow-y-auto">
         <h3 class="text-2xl font-bold mb-6">Attendance</h3>
-        <p class="text-gray-600 mb-8">Mark daily attendance for students.</p>
+        <p class="text-gray-400 mb-8">Mark daily attendance for students.</p>
 
-        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+        <div class="bg-gray-800 rounded-xl shadow-md p-6 mb-8">
           <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
             <div>
-              <label class="block text-sm font-medium text-gray-700">Select Class</label>
-              <select class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+              <label class="block text-sm font-medium text-gray-300">Select Class</label>
+              <select class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-600 bg-gray-700 text-gray-100 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
                 <option>Grade 10A</option>
                 <option>Grade 11B</option>
                 <option>Grade 9C</option>
               </select>
             </div>
             <div class="mt-4 md:mt-0">
-              <label class="block text-sm font-medium text-gray-700">Date</label>
-              <input type="date" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md" value="2024-06-15">
+              <label class="block text-sm font-medium text-gray-300">Date</label>
+              <input type="date" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-600 bg-gray-700 text-gray-100 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md" value="2025-10-02">
             </div>
           </div>
 
           <button class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition mb-6">Mark All Present</button>
 
-          <table class="min-w-full divide-y divide-gray-200">
-            <thead>
+          <table class="min-w-full divide-y divide-gray-700">
+            <thead class="bg-gray-700">
               <tr>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Student ID</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Student ID</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Name</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Status</th>
+                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
-            <tbody class="bg-white divide-y divide-gray-200">
+            <tbody class="bg-gray-800 divide-y divide-gray-700">
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">S1001</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm">Redwan</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">S1001</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">Redwan</td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">Present</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-900/30 text-green-300">Present</span>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm">
-                  <button class="text-indigo-600 hover:text-indigo-900">Edit</button>
+                  <button class="text-indigo-400 hover:text-indigo-300">Edit</button>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">S1002</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm">Shahriar</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">S1002</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">Shahriar</td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">Absent</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-900/30 text-red-300">Absent</span>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm">
-                  <button class="text-indigo-600 hover:text-indigo-900">Edit</button>
+                  <button class="text-indigo-400 hover:text-indigo-300">Edit</button>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">S1003</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm">Shubho</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">S1003</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">Shubho</td>
                 <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">Late</span>
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-900/30 text-yellow-300">Late</span>
                 </td>
                 <td class="px-6 py-4 whitespace-nowrap text-sm">
-                  <button class="text-indigo-600 hover:text-indigo-900">Edit</button>
+                  <button class="text-indigo-400 hover:text-indigo-300">Edit</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">S1004</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">New Student</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-900/30 text-green-300">Present</span>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm">
+                  <button class="text-indigo-400 hover:text-indigo-300">Edit</button>
                 </td>
               </tr>
             </tbody>
@@ -233,47 +280,47 @@
       <!-- Courses Section -->
       <section id="courses" class="flex-1 p-8 hidden overflow-y-auto">
         <h3 class="text-2xl font-bold mb-6">Courses</h3>
-        <p class="text-gray-600 mb-8">Browse and manage all available courses.</p>
+        <p class="text-gray-400 mb-8">Browse and manage all available courses.</p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Course Card 1 -->
-          <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="img/math download.jpg" alt="Mathematics" class="w-full h-40 object-cover">
             <div class="p-6">
               <h4 class="text-xl font-bold">Mathematics</h4>
-              <p class="text-gray-600 mb-3">Grade 10A, Grade 11B</p>
+              <p class="text-gray-400 mb-3">Grade 10A, Grade 11B</p>
               <p class="text-sm text-gray-500 mb-4">Teacher: AAA</p>
               <div class="flex justify-between items-center">
-                <span class="text-sm font-medium text-indigo-600">24 Students</span>
-                <button class="text-indigo-600 hover:text-indigo-800 font-medium">View Syllabus</button>
+                <span class="text-sm font-medium text-indigo-400">24 Students</span>
+                <button class="text-indigo-400 hover:text-indigo-300 font-medium">View Syllabus</button>
               </div>
             </div>
           </div>
 
           <!-- Course Card 2 -->
-          <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="img/physics download.jpg" alt="Physics" class="w-full h-40 object-cover">
             <div class="p-6">
               <h4 class="text-xl font-bold">Physics</h4>
-              <p class="text-gray-600 mb-3">Grade 11B</p>
+              <p class="text-gray-400 mb-3">Grade 11B</p>
               <p class="text-sm text-gray-500 mb-4">Teacher: BBB</p>
               <div class="flex justify-between items-center">
-                <span class="text-sm font-medium text-indigo-600">28 Students</span>
-                <button class="text-indigo-600 hover:text-indigo-800 font-medium">View Syllabus</button>
+                <span class="text-sm font-medium text-indigo-400">28 Students</span>
+                <button class="text-indigo-400 hover:text-indigo-300 font-medium">View Syllabus</button>
               </div>
             </div>
           </div>
 
           <!-- Course Card 3 -->
-          <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="img/chemistry images (1).jpg" alt="Chemistry" class="w-full h-40 object-cover">
             <div class="p-6">
               <h4 class="text-xl font-bold">Chemistry</h4>
-              <p class="text-gray-600 mb-3">Grade 9C</p>
+              <p class="text-gray-400 mb-3">Grade 9C</p>
               <p class="text-sm text-gray-500 mb-4">CCC</p>
               <div class="flex justify-between items-center">
-                <span class="text-sm font-medium text-indigo-600">25 Students</span>
-                <button class="text-indigo-600 hover:text-indigo-800 font-medium">View Syllabus</button>
+                <span class="text-sm font-medium text-indigo-400">25 Students</span>
+                <button class="text-indigo-400 hover:text-indigo-300 font-medium">View Syllabus</button>
               </div>
             </div>
           </div>
@@ -287,57 +334,57 @@
       <!-- Students Section -->
       <section id="students" class="flex-1 p-8 hidden overflow-y-auto">
         <h3 class="text-2xl font-bold mb-6">Students</h3>
-        <p class="text-gray-600 mb-8">View and manage student profiles.</p>
+        <p class="text-gray-400 mb-8">View and manage student profiles.</p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <!-- Student Card 1 -->
-          <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="img/redwan17s.jpg" alt="Student Photo" class="w-full h-48 object-cover">
             <div class="p-6">
               <h4 class="text-lg font-bold">Redwan</h4>
-              <p class="text-gray-600 text-sm">S1001 • Grade 10A</p>
+              <p class="text-gray-400 text-sm">S1001 • Grade 10A</p>
               <div class="mt-4 flex justify-between items-center">
-                <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Active</span>
-                <button class="text-indigo-600 hover:text-indigo-800 text-sm">View Details</button>
+                <span class="text-xs bg-blue-900/30 text-blue-300 px-2 py-1 rounded-full">Active</span>
+                <button class="text-indigo-400 hover:text-indigo-300 text-sm">View Details</button>
               </div>
             </div>
           </div>
 
           <!-- Student Card 2 -->
-          <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="img/redwan17s.jpg" alt="Student Photo" class="w-full h-48 object-cover">
             <div class="p-6">
               <h4 class="text-lg font-bold">Shahriar</h4>
-              <p class="text-gray-600 text-sm">S1002 • Grade 10A</p>
+              <p class="text-gray-400 text-sm">S1002 • Grade 10A</p>
               <div class="mt-4 flex justify-between items-center">
-                <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Active</span>
-                <button class="text-indigo-600 hover:text-indigo-800 text-sm">View Details</button>
+                <span class="text-xs bg-blue-900/30 text-blue-300 px-2 py-1 rounded-full">Active</span>
+                <button class="text-indigo-400 hover:text-indigo-300 text-sm">View Details</button>
               </div>
             </div>
           </div>
 
           <!-- Student Card 3 -->
-          <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="img/redwan17s.jpg" alt="Student Photo" class="w-full h-48 object-cover">
             <div class="p-6">
               <h4 class="text-lg font-bold">Shubho</h4>
-              <p class="text-gray-600 text-sm">S1003 • Grade 10A</p>
+              <p class="text-gray-400 text-sm">S1003 • Grade 10A</p>
               <div class="mt-4 flex justify-between items-center">
-                <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">On Leave</span>
-                <button class="text-indigo-600 hover:text-indigo-800 text-sm">View Details</button>
+                <span class="text-xs bg-yellow-900/30 text-yellow-300 px-2 py-1 rounded-full">On Leave</span>
+                <button class="text-indigo-400 hover:text-indigo-300 text-sm">View Details</button>
               </div>
             </div>
           </div>
 
           <!-- Student Card 4 -->
-          <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="img/redwan17s.jpg" alt="Student Photo" class="w-full h-48 object-cover">
             <div class="p-6">
               <h4 class="text-lg font-bold">TMRSS</h4>
-              <p class="text-gray-600 text-sm">S1101 • Grade 11B</p>
+              <p class="text-gray-400 text-sm">S1101 • Grade 11B</p>
               <div class="mt-4 flex justify-between items-center">
-                <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Active</span>
-                <button class="text-indigo-600 hover:text-indigo-800 text-sm">View Details</button>
+                <span class="text-xs bg-blue-900/30 text-blue-300 px-2 py-1 rounded-full">Active</span>
+                <button class="text-indigo-400 hover:text-indigo-300 text-sm">View Details</button>
               </div>
             </div>
           </div>
@@ -351,44 +398,44 @@
       <!-- Teachers Section -->
       <section id="teachers" class="flex-1 p-8 hidden overflow-y-auto">
         <h3 class="text-2xl font-bold mb-6">Teachers</h3>
-        <p class="text-gray-600 mb-8">Manage teacher profiles and assignments.</p>
+        <p class="text-gray-400 mb-8">Manage teacher profiles and assignments.</p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <!-- Teacher Card 1 -->
-          <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="img/f1download.jpg" alt="Teacher Photo" class="w-full h-48 object-cover">
             <div class="p-6">
               <h4 class="text-lg font-bold">AAA</h4>
-              <p class="text-gray-600 text-sm">Mathematics • Grade 10A</p>
+              <p class="text-gray-400 text-sm">Mathematics • Grade 10A</p>
               <div class="mt-4 flex justify-between items-center">
-                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Active</span>
-                <button class="text-indigo-600 hover:text-indigo-800 text-sm">View Profile</button>
+                <span class="text-xs bg-green-900/30 text-green-300 px-2 py-1 rounded-full">Active</span>
+                <button class="text-indigo-400 hover:text-indigo-300 text-sm">View Profile</button>
               </div>
             </div>
           </div>
 
           <!-- Teacher Card 2 -->
-          <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="img/f2images (1).jpg" alt="Teacher Photo" class="w-full h-48 object-cover">
             <div class="p-6">
               <h4 class="text-lg font-bold">BBB</h4>
-              <p class="text-gray-600 text-sm">Physics • Grade 11B</p>
+              <p class="text-gray-400 text-sm">Physics • Grade 11B</p>
               <div class="mt-4 flex justify-between items-center">
-                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Active</span>
-                <button class="text-indigo-600 hover:text-indigo-800 text-sm">View Profile</button>
+                <span class="text-xs bg-green-900/30 text-green-300 px-2 py-1 rounded-full">Active</span>
+                <button class="text-indigo-400 hover:text-indigo-300 text-sm">View Profile</button>
               </div>
             </div>
           </div>
 
           <!-- Teacher Card 3 -->
-          <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
             <img src="img/f4images (1).jpg" alt="Teacher Photo" class="w-full h-48 object-cover">
             <div class="p-6">
               <h4 class="text-lg font-bold">CCC</h4>
-              <p class="text-gray-600 text-sm">Chemistry • Grade 9C</p>
+              <p class="text-gray-400 text-sm">Chemistry • Grade 9C</p>
               <div class="mt-4 flex justify-between items-center">
-                <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded-full">Active</span>
-                <button class="text-indigo-600 hover:text-indigo-800 text-sm">View Profile</button>
+                <span class="text-xs bg-green-900/30 text-green-300 px-2 py-1 rounded-full">Active</span>
+                <button class="text-indigo-400 hover:text-indigo-300 text-sm">View Profile</button>
               </div>
             </div>
           </div>
@@ -398,15 +445,126 @@
           <i class="fas fa-plus mr-2"></i> Add New Teacher
         </button>
       </section>
+
+      <!-- Reports Section -->
+      <section id="reports" class="flex-1 p-8 hidden overflow-y-auto">
+        <h3 class="text-2xl font-bold mb-6">Reports</h3>
+        <p class="text-gray-400 mb-8">Generate and view various reports for analysis.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          <div class="bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <i class="fas fa-chart-line text-indigo-400 text-3xl mb-4"></i>
+            <h4 class="text-xl font-bold mb-2">Attendance Report</h4>
+            <p class="text-gray-400 mb-4">Monthly attendance summary across classes.</p>
+            <button class="text-indigo-400 hover:text-indigo-300 font-medium w-full text-left">Generate Report →</button>
+          </div>
+          <div class="bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <i class="fas fa-graduation-cap text-green-400 text-3xl mb-4"></i>
+            <h4 class="text-xl font-bold mb-2">Grade Report</h4>
+            <p class="text-gray-400 mb-4">Student performance and grades overview.</p>
+            <button class="text-indigo-400 hover:text-indigo-300 font-medium w-full text-left">Generate Report →</button>
+          </div>
+          <div class="bg-gray-800 p-6 rounded-xl shadow-md hover:shadow-lg transition">
+            <i class="fas fa-dollar-sign text-purple-400 text-3xl mb-4"></i>
+            <h4 class="text-xl font-bold mb-2">Fee Report</h4>
+            <p class="text-gray-400 mb-4">Fee collection and pending payments.</p>
+            <button class="text-indigo-400 hover:text-indigo-300 font-medium w-full text-left">Generate Report →</button>
+          </div>
+        </div>
+
+        <div class="bg-gray-800 rounded-xl shadow-md p-6">
+          <h4 class="text-lg font-semibold mb-4">Export Options</h4>
+          <div class="flex space-x-4">
+            <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">Export PDF</button>
+            <button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition">Export CSV</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Library Section -->
+      <section id="library" class="flex-1 p-8 hidden overflow-y-auto">
+        <h3 class="text-2xl font-bold mb-6">Library</h3>
+        <p class="text-gray-400 mb-8">Manage books, resources, and borrowing records.</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Book Card 1 -->
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+            <img src="img/book1.jpg" alt="Book 1" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h4 class="text-xl font-bold">Algebra Basics</h4>
+              <p class="text-gray-400 mb-4">Available | 5 Copies</p>
+              <div class="flex justify-between items-center">
+                <span class="text-xs bg-green-900/30 text-green-300 px-2 py-1 rounded-full">In Stock</span>
+                <button class="text-indigo-400 hover:text-indigo-300 font-medium">Borrow</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book Card 2 -->
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+            <img src="img/book2.jpg" alt="Book 2" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h4 class="text-xl font-bold">Physics Fundamentals</h4>
+              <p class="text-gray-400 mb-4">Borrowed | 3 Copies</p>
+              <div class="flex justify-between items-center">
+                <span class="text-xs bg-yellow-900/30 text-yellow-300 px-2 py-1 rounded-full">Limited</span>
+                <button class="text-indigo-400 hover:text-indigo-300 font-medium">Reserve</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book Card 3 -->
+          <div class="bg-gray-800 rounded-xl shadow-md overflow-hidden hover:shadow-lg transition">
+            <img src="img/book3.jpg" alt="Book 3" class="w-full h-48 object-cover">
+            <div class="p-6">
+              <h4 class="text-xl font-bold">Chemistry Guide</h4>
+              <p class="text-gray-400 mb-4">Out of Stock | 0 Copies</p>
+              <div class="flex justify-between items-center">
+                <span class="text-xs bg-red-900/30 text-red-300 px-2 py-1 rounded-full">Unavailable</span>
+                <button class="text-indigo-400 hover:text-indigo-300 font-medium">Notify Me</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="mt-8 bg-indigo-600 text-white px-6 py-3 rounded-lg hover:bg-indigo-700 transition flex items-center">
+          <i class="fas fa-plus mr-2"></i> Add New Resource
+        </button>
+      </section>
     </main>
   </div>
 
   <!-- Footer -->
-  <footer class="bg-white shadow-inner text-center py-4 text-gray-600 text-sm">
+  <footer class="bg-gray-800 shadow-inner text-center py-4 text-gray-400 text-sm border-t border-gray-700">
     © 2025 Edu17. All rights reserved.
   </footer>
 
   <!-- Custom JS -->
-  <script src="script.js"></script>
+  <script>
+    function showSection(sectionId) {
+      // Hide all sections
+      const sections = document.querySelectorAll('section');
+      sections.forEach(section => section.classList.add('hidden'));
+      
+      // Show selected section
+      document.getElementById(sectionId).classList.remove('hidden');
+      
+      // Update page title
+      const titles = {
+        'dashboard': 'Dashboard',
+        'classroom': 'Classrooms',
+        'attendance': 'Attendance',
+        'courses': 'Courses',
+        'students': 'Students',
+        'teachers': 'Teachers',
+        'reports': 'Reports',
+        'library': 'Library'
+      };
+      document.getElementById('page-title').textContent = titles[sectionId] || 'Dashboard';
+    }
+
+    // Show dashboard by default
+    showSection('dashboard');
+  </script>
 </body>
 </html>
